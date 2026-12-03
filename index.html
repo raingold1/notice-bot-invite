@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지봇 - 디스코드 반복 공지 봇</title>
+<meta name="description" content="정해둔 채널에 정해둔 주기마다 공지를 자동으로 올려주는 디스코드 봇">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121318}
+a{color:#F2B33D}a:hover{color:#FFD27A}
+code{font-family:'JetBrains Mono',monospace}
+</style>
+<style>html{scroll-behavior:smooth}@media (max-width:640px){h1{font-size:38px!important}}</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #121318; color: #ECEAE4; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.6">
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l15-6v14L3 13z"></path><path d="M7 13v5a2 2 0 0 0 4 0v-4"></path><path d="M21 9v6"></path></svg>
+공지봇
+</div>
+<nav style="display: flex; gap: 20px; font-size: 15px; flex-wrap: wrap">
+<a href="#features" style="color: #B9B6AE; text-decoration: none">기능</a>
+<a href="#start" style="color: #B9B6AE; text-decoration: none">시작하기</a>
+<a href="#commands" style="color: #B9B6AE; text-decoration: none">명령어</a>
+</nav>
+</header>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 96px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; color: #F2B33D">디스코드 반복 공지 봇</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.2; font-weight: 900; letter-spacing: -0.02em">공지는 한 번만 쓰세요.<br>올리는 건 봇이 할게요.</h1>
+<p style="margin: 0; font-size: 19px; color: #B9B6AE; max-width: 560px">정해둔 채널에 정해둔 주기마다 공지를 자동으로 올려줘요. 3일마다, 12시간마다, 원하는 대로요. 누구를 멘션할지도 고를 수 있어요.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+<a href="https://discord.com/oauth2/authorize?client_id=1577868804007010508&amp;permissions=8&amp;scope=bot%20applications.commands" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 12px; background: #F2B33D; color: #17130A; font-weight: 700; font-size: 17px; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+서버에 추가하기
+</a>
+<a href="#commands" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 1px solid #3A3B44; color: #ECEAE4; font-weight: 500; font-size: 17px; text-decoration: none">명령어 보기</a>
+</div>
+<p style="margin: 0; font-size: 13px; color: #8E8B84">무료 · 24시간 동작 · 서버마다 공지가 따로 저장돼요</p>
+</div>
+
+<div style="flex: 1 1 380px; min-width: 0; background: #1B1C22; border: 1px solid #2A2B33; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #8E8B84"><span style="color: #B9B6AE; font-weight: 500"># 공지사항</span></div>
+<div style="display: flex; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 50%; background: #F2B33D; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17130A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l15-6v14L3 13z"></path></svg>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 15px"><strong>공지봇</strong> <span style="font-size: 11px; background: #5865F2; color: #FFFFFF; padding: 1px 5px; border-radius: 4px; margin-left: 4px">앱</span> <span style="font-size: 12px; color: #8E8B84; margin-left: 6px">오늘 20:00</span></div>
+<div style="font-size: 15px"><span style="background: rgba(242,179,61,0.18); color: #FFD27A; padding: 0 3px; border-radius: 3px">@everyone</span></div>
+<div style="border-left: 4px solid #5865F2; background: #23242B; border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 700; font-size: 15px">📢 정기 점검 안내</div>
+<div style="font-size: 14px; color: #CFCCC4">매주 목요일 오전 6시부터 8시까지 서버 점검이 있어요. 점검 중에는 접속이 안 되니 참고해 주세요.</div>
+</div>
+</div>
+</div>
+<div style="font-size: 12px; color: #8E8B84; border-top: 1px solid #2A2B33; padding-top: 12px">다음 전송: 3일 뒤 20:00</div>
+</div>
+</section>
+
+<section id="features" style="background: #17181E; border-top: 1px solid #22232A; border-bottom: 1px solid #22232A">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: 36px; font-weight: 900; letter-spacing: -0.01em">필요한 건 다 들어 있어요</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+
+<div style="flex: 1 1 300px; min-width: 0; background: #1E1F26; border: 1px solid #2A2B33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">반복 주기 자유롭게</div>
+<div style="font-size: 15px; color: #B9B6AE">일·시간·분 단위로 정해요. 3일 12시간마다처럼 섞어도 돼요.</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; background: #1E1F26; border: 1px solid #2A2B33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">멘션 최대 25개</div>
+<div style="font-size: 15px; color: #B9B6AE">@everyone, @here, 역할이나 사람을 골라 알림을 보내요.</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; background: #1E1F26; border: 1px solid #2A2B33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">여러 공지 동시에</div>
+<div style="font-size: 15px; color: #B9B6AE">공지마다 채널, 주기, 멘션을 따로 정해서 여러 개를 돌려요.</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; background: #1E1F26; border: 1px solid #2A2B33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">임베드 또는 텍스트</div>
+<div style="font-size: 15px; color: #B9B6AE">박스 형태로 보낼지, 일반 메시지로 보낼지 공지마다 골라요.</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; background: #1E1F26; border: 1px solid #2A2B33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">미리보기와 테스트</div>
+<div style="font-size: 15px; color: #B9B6AE">채널에 올리기 전에 나만 보이게 확인하거나 바로 한 번 보내봐요.</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; background: #1E1F26; border: 1px solid #2A2B33; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">삭제해도 24시간 복구</div>
+<div style="font-size: 15px; color: #B9B6AE">실수로 지워도 하루 동안은 그대로 되살릴 수 있어요.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="start" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: 36px; font-weight: 900; letter-spacing: -0.01em">1분이면 시작해요</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F2B33D; color: #F2B33D; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px">1</div>
+<div style="font-size: 18px; font-weight: 700">서버에 추가하기</div>
+<div style="font-size: 15px; color: #B9B6AE">버튼을 누르고 공지봇을 넣을 서버를 고른 뒤 승인해요.</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F2B33D; color: #F2B33D; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px">2</div>
+<div style="font-size: 18px; font-weight: 700">/공지 추가 입력</div>
+<div style="font-size: 15px; color: #B9B6AE">공지를 올릴 채널과 주기, 멘션할 대상을 골라요.</div>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #F2B33D; color: #F2B33D; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px">3</div>
+<div style="font-size: 18px; font-weight: 700">내용 쓰고 끝</div>
+<div style="font-size: 15px; color: #B9B6AE">뜨는 창에 이름, 제목, 내용을 쓰면 정해진 때마다 자동으로 올라가요.</div>
+</div>
+
+</div>
+</section>
+
+<section id="commands" style="background: #17181E; border-top: 1px solid #22232A; border-bottom: 1px solid #22232A">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 36px; font-weight: 900; letter-spacing: -0.01em">명령어</h2>
+<p style="margin: 0; font-size: 15px; color: #B9B6AE">모든 명령어는 <code style="color: #ECEAE4">/공지</code>로 시작해요. 서버 관리 권한이 있는 사람에게만 보이고, 결과는 나에게만 보여요.</p>
+</div>
+<div style="border: 1px solid #2A2B33; border-radius: 14px; overflow: hidden">
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 추가</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">새 반복 공지를 등록해요. 채널, 주기, 멘션, 형식을 고르고 창에서 내용을 써요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 목록</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">등록된 공지와 마지막·다음 전송 시각을 봐요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 수정</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">이름, 제목, 내용, 채널, 주기, 멘션, 형식을 바꿔요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 멘션</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">멘션할 역할과 사람을 목록에서 최대 25개까지 골라요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 미리보기</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">공지가 어떻게 보일지 나에게만 보여줘요. 알림은 가지 않아요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 지금보내기</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">공지를 지금 한 번 채널에 올려요. 원래 일정은 그대로예요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 일시정지</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">공지 반복을 잠시 멈춰요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 재개</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">멈춘 공지를 다시 시작해요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 삭제</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">공지를 지워요. 24시간 동안은 복구할 수 있어요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 전체삭제</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">이 서버의 공지를 한 번에 지워요. 확인 버튼을 한 번 더 눌러야 해요.</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 16px 20px; border-bottom: 1px solid #24252C; background: #1B1C22">
+<code style="flex: 0 0 180px; font-size: 15px; color: #F2B33D">/공지 복구</code>
+<div style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #CFCCC4">삭제한 공지를 하나씩 또는 전부 되살려요.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">지금 서버에 추가해 보세요</h2>
+<p style="margin: 0; font-size: 14px; color: #8E8B84">초대할 때 봇에 관리자 권한을 요청해요. 서버 관리 권한이 있는 사람만 초대할 수 있어요.</p>
+</div>
+<a href="https://discord.com/oauth2/authorize?client_id=1577868804007010508&amp;permissions=8&amp;scope=bot%20applications.commands" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 12px; background: #F2B33D; color: #17130A; font-weight: 700; font-size: 17px; text-decoration: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+서버에 추가하기
+</a>
+</section>
+
+<footer style="border-top: 1px solid #22232A; padding: 28px 24px; text-align: center; font-size: 13px; color: #8E8B84">공지봇 · 디스코드 반복 공지 봇</footer>
+</div>
+</body>
+</html>
