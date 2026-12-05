@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공지봇 개인정보처리방침</title>
+<meta name="description" content="디스코드 반복 공지 봇 공지봇이 저장하는 정보와 보관·삭제 방법을 설명합니다.">
+<link rel="canonical" href="https://raingold1.github.io/notice-bot-invite/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="공지봇">
+<meta property="og:title" content="공지봇 개인정보처리방침">
+<meta property="og:description" content="디스코드 반복 공지 봇 공지봇이 저장하는 정보와 보관·삭제 방법을 설명합니다.">
+<meta property="og:url" content="https://raingold1.github.io/notice-bot-invite/privacy.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F2B33D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <style>
@@ -32,18 +42,18 @@ a{color:#F2B33D}a:hover{color:#FFD27A}
 <p style="margin: 0; font-size: 16px; color: #CFCCC4">• 디스코드 서버 ID, 공지를 올릴 채널 ID</p>
 <p style="margin: 0; font-size: 16px; color: #CFCCC4">• 공지 이름, 제목, 내용, 형식(임베드 또는 일반 텍스트)</p>
 <p style="margin: 0; font-size: 16px; color: #CFCCC4">• 멘션 대상: @everyone·@here 사용 여부, 멘션할 역할 ID와 사용자 ID</p>
-<p style="margin: 0; font-size: 16px; color: #CFCCC4">• 공지 주기, 마지막 전송 시각, 다음 전송 시각, 일시정지 여부, 삭제한 시각</p>
+<p style="margin: 0; font-size: 16px; color: #CFCCC4">• 공지 주기, 마지막 전송 시각, 다음 전송 시각, 일시정지 여부, 이전 공지 자동 삭제 여부, 삭제한 시각</p>
 <p style="margin: 0; font-size: 16px; color: #CFCCC4">• 마지막으로 올린 공지 메시지의 채널 ID와 메시지 ID</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #ECEAE4">2. 저장하지 않는 정보</h2>
-<p style="margin: 0; font-size: 16px; color: #CFCCC4">• 봇은 채널의 채팅 메시지를 읽거나 저장하지 않습니다. 다만 공지를 수정할 때 이전 공지 메시지의 기록이 없으면, 그 공지를 찾아 지우기 위해 해당 채널의 최근 메시지 목록에서 봇이 직접 올린 메시지만 확인합니다. 이때 다른 사람의 메시지는 확인하거나 저장하지 않습니다.</p>
+<p style="margin: 0; font-size: 16px; color: #CFCCC4">• 봇은 채널의 채팅 메시지를 읽거나 저장하지 않습니다. 다만 공지를 수정하거나 &quot;이전 공지 지우기&quot;에 따라 이전 공지를 지울 때 그 메시지의 기록이 없는 경우, 그리고 관리자가 /공지 정리로 쌓인 공지를 지울 때에는, 해당 공지를 찾아 지우기 위해 해당 채널의 최근 메시지 목록에서 봇이 직접 올린 메시지만 확인합니다. 이때 다른 사람의 메시지는 확인하거나 저장하지 않습니다.</p>
 <p style="margin: 0; font-size: 16px; color: #CFCCC4">• 명령어를 사용한 사람이 누구인지 저장하지 않습니다.</p>
 <p style="margin: 0; font-size: 16px; color: #CFCCC4">• 이메일, 실명, 전화번호 등 디스코드 밖의 개인 정보를 수집하지 않습니다.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #ECEAE4">3. 이용 목적</h2>
-<p style="margin: 0; font-size: 16px; color: #CFCCC4">저장한 정보는 등록된 공지를 정해진 채널에 정해진 주기마다 올리고, 지정한 대상을 멘션하고, 이용자가 공지를 확인·수정·삭제·복구할 수 있게 하는 데에만 사용합니다. 공지를 수정하면 마지막으로 올린 공지 메시지를 지우고 수정된 공지를 다시 올리는 데 메시지 ID를 사용합니다. 광고나 마케팅, 분석 목적으로 사용하지 않습니다.</p>
+<p style="margin: 0; font-size: 16px; color: #CFCCC4">저장한 정보는 등록된 공지를 정해진 채널에 정해진 주기마다 올리고, 지정한 대상을 멘션하고, 이용자가 공지를 확인·수정·삭제·복구할 수 있게 하는 데에만 사용합니다. 메시지 ID는 공지를 수정할 때 마지막으로 올린 공지를 지우고 수정된 공지를 다시 올리는 데, 그리고 &quot;이전 공지 지우기&quot;를 켠 공지에서 새 공지가 올라간 뒤 바로 전 공지를 지우는 데 사용합니다. 광고나 마케팅, 분석 목적으로 사용하지 않습니다.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: #ECEAE4">4. 보관 기간과 삭제</h2>
